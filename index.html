@@ -1,1 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="ClassRescue helps coordinators recover college timetables when teachers or rooms become unavailable.">
+  <link rel="icon" href="data:,">
+  <title>ClassRescue — Smart Timetable Recovery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="ClassRescue dashboard" data-nav="dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M7 8.5 16 4l9 4.5v15L16 28l-9-4.5v-15Z" stroke="currentColor" stroke-width="1.8"/><path d="m11 16 3.2 3.2 7-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>
+        </span>
+        <span><strong>Class<span>Rescue</span></strong><small>SMART TIMETABLES</small></span>
+      </a>
 
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" type="button" data-nav="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-link" type="button" data-nav="timetable"><span class="nav-icon">▦</span>Timetable</button>
+        <button class="nav-link" type="button" data-nav="disruptions"><span class="nav-icon">⌁</span>Disruptions<span class="nav-count" id="nav-disruption-count">0</span></button>
+        <button class="nav-link" type="button" data-nav="notifications"><span class="nav-icon">♧</span>Notifications<span class="nav-count" id="nav-notification-count">0</span></button>
+        <button class="nav-link" type="button" data-nav="resources"><span class="nav-icon">◈</span>Resources</button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-status">
+        <span class="status-orb"></span>
+        <div><strong>Recovery engine</strong><small>Ready to coordinate</small></div>
+        <span class="live-dot" aria-label="Online"></span>
+      </div>
+      <div class="sidebar-profile">
+        <div class="avatar">PK</div>
+        <div class="profile-copy"><strong>Piyush Kadam</strong><small>Coordinator</small></div>
+        <span class="profile-menu" aria-hidden="true">···</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-crumb">Dashboard</strong></div>
+        <div class="topbar-right">
+          <span class="date-label" id="today-label"></span>
+          <span class="topbar-divider"></span>
+          <button class="icon-button notification-shortcut" type="button" data-nav="notifications" aria-label="Open notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>
+            <span class="notification-pip"></span>
+          </button>
+          <button class="button button-primary button-small" type="button" data-nav="disruptions"><span class="button-plus">＋</span> Report disruption</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="view active" id="view-dashboard" aria-labelledby="dashboard-title">
+          <div class="page-heading heading-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>OPERATIONS OVERVIEW</div>
+              <h1 id="dashboard-title">Good morning, Piyush <span class="wave">✦</span></h1>
+              <p class="muted">Here’s what’s happening across your campus today.</p>
+            </div>
+            <div class="heading-meta"><span class="live-badge"><span></span> All systems operational</span></div>
+          </div>
+
+          <div class="hero-banner">
+            <div class="hero-copy">
+              <span class="hero-kicker">AI-POWERED TIMETABLE RECOVERY</span>
+              <h2>Keep the day<br><span>moving forward.</span></h2>
+              <p>One disruption shouldn’t derail a whole campus. Find a conflict-free plan in seconds.</p>
+              <button class="button button-light" type="button" data-nav="disruptions">Resolve a disruption <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-glow"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+              <div class="art-calendar">
+                <div class="calendar-head"><span></span><span></span><span></span><b>DAY PLAN</b></div>
+                <div class="calendar-row"><i>10:00</i><span class="cal-line blue"></span><em>DSA · SY-A</em></div>
+                <div class="calendar-row"><i>11:00</i><span class="cal-line purple"></span><em>DBMS LAB</em></div>
+                <div class="calendar-row recovered-row"><i>12:00</i><span class="cal-line green"></span><em>RECOVERED</em></div>
+                <div class="calendar-spark">✦</div>
+              </div>
+              <div class="art-float float-check"><span>✓</span> No clashes</div>
+              <div class="art-float float-time">↗ <strong>2 min</strong> saved</div>
+            </div>
+            <div class="hero-decoration"></div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">SCHEDULED CLASSES</span><span class="metric-icon blue-icon">▦</span></div>
+              <div class="metric-value" id="metric-classes">4</div><div class="metric-foot"><span class="metric-note">Across today’s timetable</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">AVAILABLE TEACHERS</span><span class="metric-icon violet-icon">♙</span></div>
+              <div class="metric-value">3</div><div class="metric-foot"><span class="metric-positive"><i></i> Free periods confirmed</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">AVAILABLE ROOMS</span><span class="metric-icon cyan-icon">▤</span></div>
+              <div class="metric-value">2</div><div class="metric-foot"><span class="metric-note">1 classroom · 1 lab</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">ACTIVE DISRUPTIONS</span><span class="metric-icon amber-icon">⌁</span></div>
+              <div class="metric-value" id="metric-disruptions">0</div><div class="metric-foot"><span class="metric-note"> <b id="metric-recovered">0</b> classes recovered</span></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel today-panel">
+              <div class="panel-heading">
+                <div><div class="section-kicker">YOUR CAMPUS AT A GLANCE</div><h2>Today’s timetable</h2></div>
+                <button class="text-link" type="button" data-nav="timetable">Full timetable <span>→</span></button>
+              </div>
+              <div id="dashboard-schedule" class="schedule-list"></div>
+              <div class="schedule-foot"><span class="foot-dot"></span> All times shown in local campus time <span class="foot-end">4 classes scheduled</span></div>
+            </article>
+            <article class="panel activity-panel">
+              <div class="panel-heading">
+                <div><div class="section-kicker">LIVE CAMPUS FEED</div><h2>Recent activity</h2></div>
+                <span class="activity-live"><i></i> LIVE</span>
+              </div>
+              <div id="activity-list" class="activity-list"></div>
+              <button class="activity-more" type="button" data-nav="notifications">View notifications <span>→</span></button>
+            </article>
+          </div>
+
+          <article class="panel demo-panel">
+            <div class="demo-intro"><span class="demo-spark">✦</span><div><h2>Try a live recovery</h2><p>Explore the recovery engine with a realistic campus scenario.</p></div></div>
+            <div class="demo-actions">
+              <button type="button" class="demo-button" data-demo="patil"><span class="demo-number">01</span><span><strong>Teacher unavailable</strong><small>Patil sir · after 11</small></span><span class="demo-arrow">↗</span></button>
+              <button type="button" class="demo-button" data-demo="lab"><span class="demo-number">02</span><span><strong>Lab equipment issue</strong><small>Lab 2 · computers down</small></span><span class="demo-arrow">↗</span></button>
+              <button type="button" class="demo-button" data-demo="room"><span class="demo-number">03</span><span><strong>Room unavailable</strong><small>Room 301 · today</small></span><span class="demo-arrow">↗</span></button>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="view-timetable" aria-labelledby="timetable-title">
+          <div class="page-heading heading-row">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>ACADEMIC SCHEDULE</div><h1 id="timetable-title">Timetable</h1><p class="muted">A live view of today’s classes and approved recoveries.</p></div>
+            <button class="button button-primary" type="button" data-nav="disruptions"><span class="button-plus">＋</span> Report disruption</button>
+          </div>
+          <article class="panel table-panel">
+            <div class="panel-heading"><div><div class="section-kicker">TODAY · SAMPLE SCHEDULE</div><h2>Class schedule</h2></div><span class="table-count" id="timetable-count">4 classes</span></div>
+            <div class="table-scroll"><table><thead><tr><th>TIME</th><th>CLASS</th><th>SUBJECT</th><th>TEACHER</th><th>ROOM</th><th>STATUS</th></tr></thead><tbody id="timetable-body"></tbody></table></div>
+            <div class="table-legend"><span><i class="legend-dot"></i> Scheduled</span><span><i class="legend-dot changed"></i> Recovered / modified</span></div>
+          </article>
+          <div class="info-note"><span class="info-icon">i</span><span>Recovered changes are highlighted and saved on this device. Use <strong>Reset timetable</strong> in the demo controls to restore the initial sample.</span></div>
+          <article class="panel compact-demo">
+            <div><div class="section-kicker">DEMO CONTROLS</div><h2>Test a scenario or start fresh</h2></div>
+            <div class="demo-actions compact-actions">
+              <button type="button" class="button button-secondary" data-demo="patil">Demo 1 · Patil unavailable</button>
+              <button type="button" class="button button-secondary" data-demo="lab">Demo 2 · Lab 2 computers</button>
+              <button type="button" class="button button-secondary" data-demo="room">Demo 3 · Room 301</button>
+              <button type="button" class="button button-danger-ghost" id="reset-button">Reset timetable</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="view-disruptions" aria-labelledby="disruptions-title">
+          <div class="page-heading">
+            <div class="eyebrow"><span class="eyebrow-line"></span>SMART RECOVERY</div><h1 id="disruptions-title">Resolve a disruption</h1>
+            <p class="muted">Describe what changed. ClassRescue will find a conflict-free option using your campus availability.</p>
+          </div>
+          <div class="disruption-layout">
+            <div class="disruption-main">
+              <article class="panel input-panel">
+                <div class="input-panel-head"><div class="input-badge">✦</div><div><div class="section-kicker">NATURAL-LANGUAGE DISRUPTION DETECTION</div><h2>What happened?</h2></div></div>
+                <p class="input-description">Write it the way you’d tell a colleague. We’ll identify the affected resource and class times.</p>
+                <form id="disruption-form">
+                  <label class="sr-only" for="disruption-input">Describe the disruption</label>
+                  <div class="textarea-wrap"><textarea id="disruption-input" rows="5" placeholder="e.g. Patil sir is on leave after 11&#10;e.g. Lab 2 PCs are down today" required></textarea><span class="textarea-mark">✎</span></div>
+                  <div class="input-bottom"><span class="input-hint"><span class="hint-dot"></span> Rule-based detection · No external AI or API</span><button class="button button-primary" id="analyze-button" type="submit"><span class="button-plus">✦</span> Find recovery plan</button></div>
+                </form>
+                <div class="form-status" id="form-status" aria-live="polite"></div>
+              </article>
+
+              <div class="examples-block">
+                <span class="example-label">TRY AN EXAMPLE</span>
+                <button type="button" class="example-chip" data-example="Patil sir is on leave after 11">Patil unavailable after 11 <span>↗</span></button>
+                <button type="button" class="example-chip" data-example="Lab 2 PCs are down today">Lab 2 PCs are down today <span>↗</span></button>
+                <button type="button" class="example-chip" data-example="Room 301 is unavailable today">Room 301 unavailable today <span>↗</span></button>
+              </div>
+              <div id="recovery-preview" class="recovery-preview" aria-live="polite"></div>
+            </div>
+            <aside class="panel how-panel">
+              <div class="section-kicker">BUILT FOR REAL CAMPUS CONSTRAINTS</div><h2>How recovery works</h2>
+              <div class="how-step"><span>01</span><div><strong>Understand the disruption</strong><p>Detect the affected teacher or room and time window.</p></div></div>
+              <div class="how-step"><span>02</span><div><strong>Check every constraint</strong><p>Verify qualifications, free periods, room type, and timetable clashes.</p></div></div>
+              <div class="how-step"><span>03</span><div><strong>Review before applying</strong><p>Nothing changes until you approve the proposed recovery.</p></div></div>
+              <div class="honesty-note"><span>✦</span><p>This prototype uses transparent, rule-based parsing and scheduling — not a connected AI model.</p></div>
+            </aside>
+          </div>
+          <article class="panel compact-demo disruption-demos">
+            <div><div class="section-kicker">QUICK DEMOS</div><h2>Test the sample disruptions</h2></div>
+            <div class="demo-actions compact-actions">
+              <button type="button" class="button button-secondary" data-demo="patil">Demo 1 · Patil after 11</button>
+              <button type="button" class="button button-secondary" data-demo="lab">Demo 2 · Lab 2 down</button>
+              <button type="button" class="button button-secondary" data-demo="room">Demo 3 · Room 301</button>
+              <button type="button" class="button button-danger-ghost" id="reset-button-disruptions">Reset timetable</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="view-notifications" aria-labelledby="notifications-title">
+          <div class="page-heading heading-row">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>CAMPUS COMMUNICATIONS</div><h1 id="notifications-title">Notifications</h1><p class="muted">Student-ready notices generated from approved timetable changes.</p></div>
+            <button class="button button-secondary" type="button" id="copy-latest-button">Copy latest notice</button>
+          </div>
+          <div id="notifications-list" class="notifications-list"></div>
+        </section>
+
+        <section class="view" id="view-resources" aria-labelledby="resources-title">
+          <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span>CAMPUS CAPACITY</div><h1 id="resources-title">Resources</h1><p class="muted">Confirmed free periods are the only windows used for recovery suggestions.</p></div>
+          <div class="resource-grid">
+            <article class="panel resource-panel"><div class="panel-heading"><div><div class="section-kicker">TEACHING STAFF</div><h2>Teacher availability</h2></div><span class="resource-icon violet-icon">♙</span></div><div id="teacher-resources"></div></article>
+            <article class="panel resource-panel"><div class="panel-heading"><div><div class="section-kicker">CAMPUS SPACES</div><h2>Room availability</h2></div><span class="resource-icon cyan-icon">▤</span></div><div id="room-resources"></div></article>
+          </div>
+          <article class="panel qualifications-panel"><div class="section-kicker">SUBJECT QUALIFICATIONS</div><h2>Teacher expertise</h2><div id="qualification-list" class="qualification-list"></div></article>
+          <div class="info-note"><span class="info-icon">i</span><span>Resources not listed as available are not assumed to be free. Existing scheduled assignments remain occupied unless a recovery explicitly moves them.</span></div>
+        </section>
+
+        <footer class="footer"><span>ClassRescue <span class="footer-sep">·</span> Smart timetable recovery</span><span>Developed by <strong>Piyush Pankesh Kadam</strong> <span class="footer-sep">|</span> AIgnite 2026 <span class="footer-sep">·</span> JSPM’s RSCOE, Pune</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
